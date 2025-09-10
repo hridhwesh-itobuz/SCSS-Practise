@@ -1,175 +1,286 @@
-$nav-font-size: 14px;
-$hero-color: green;
-$hero-font-size: 20px;
-$total-padding: 20px;
+$nav-font-size: 20px;
+$hero-color: rgb(0, 128, 98);
+$hero-font-size: 30px;
+$total-padding: 35px;
+::placeholder {
+  color: $hero-color;
+}
+@mixin grid-template() {
+  grid-template-areas:
+    "header header header header header header header"
+    "nav UCL UCC UCC UCC UCR UCR"
+    "nav MC MC MC MC MC MC"
+    "nav LC LC LC LC LC LC"
+    "SF SF SF SF SF SF SF";
+  grid-gap: 5px;
+}
 
+@mixin btn-template($width, $height, $color) {
+  margin-top: 20px;
+  background-color: $color;
+  color: white;
+  border-style: none;
+  border-radius: 5px;
+  font-size: 15px;
+  width: $width;
+  height: $height;
+}
+
+@mixin search-btn() {
+  height: 35px;
+  background-color: $hero-color;
+  color: white;
+  font-size: 20px;
+  width: 80px;
+  border-style: none;
+  border-radius: 15px;
+}
+@mixin grid-items($bg-color, $height, $grid-area) {
+  background-color: $bg-color;
+  height: $height;
+  grid-area: $grid-area;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 * {
-    padding: 0;
-    margin: 0;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
 
-    nav {
-        padding: $total-padding;
-        display: flex;
-        justify-content: space-between;
+  nav {
+    padding-left: $total-padding;
+    padding-right: $total-padding;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
 
-        .hero-logo {
-            color: $hero-color;
-            font-size: $nav-font-size ;
+    .hero-logo {
+      color: $hero-color;
+      font-size: $nav-font-size;
+    }
+    .hero-logo:hover {
+      cursor: pointer;
+    }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+
+      .nav-btn {
+        width: 80px;
+        height: 30px;
+        font-size: $nav-font-size;
+        display: block;
+        background-color: white;
+        border-style: none;
+      }
+      .nav-btn:hover {
+        cursor: pointer;
+        box-shadow: 0px 3px 0px magenta;
+      }
+    }
+  }
+
+  .search-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image: url("../../assets/hero.webp");
+    background-size: cover;
+    background-position: center;
+    height: 300px;
+    width: 100%;
+
+    div {
+      display: flex;
+      input {
+        width: 300px;
+        height: 33px;
+      }
+      .img-div {
+        width: 80px;
+        height: 32px;
+        background-color: $hero-color;
+
+        justify-content: center;
+        .search-img {
+          width: 30px;
+          height: 30px;
+          color: white;
         }
+        .search-img:hover {
+          cursor: pointer;
+        }
+      }
+    }
+  }
 
-        .nav-links {
+  .grid-section {
+    padding-top: 10px;
+    padding-left: $total-padding;
+    padding-right: $total-padding;
+
+    .grid-section-top {
+      display: flex;
+      justify-content: space-between;
+      .heading-text {
+        color: $hero-color;
+        font-size: 25px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .page-no-text {
+        color: $hero-color;
+        font-size: 14px;
+        margin-top: 10px;
+      }
+    }
+
+    .item1 {
+      @include grid-items(red, 50px, header);
+    }
+
+    .item2 {
+      @include grid-items(blue, 80px, UCL);
+    }
+
+    .item3 {
+      @include grid-items(green, 80px, UCC);
+    }
+
+    .item4 {
+      @include grid-items(yellow, 80px, UCR);
+    }
+
+    .item5 {
+      @include grid-items(gray, 60px, MC);
+    }
+
+    .item6 {
+      @include grid-items(pink, 80px, LC);
+    }
+
+    .item7 {
+      @include grid-items(orange, 100%, nav);
+    }
+
+    .item8 {
+      @include grid-items(bisque, 50px, SF);
+    }
+
+    .grid-container {
+      display: grid;
+      @include grid-template();
+    }
+  }
+
+  .page-scroller {
+    display: flex;
+    justify-content: space-between;
+
+    .prev-btn,
+    .next-btn {
+      @include btn-template(100px, 40px, $hero-color);
+    }
+    .prev-btn:hover,
+    .next-btn:hover {
+      @include btn-template(100px, 40px, rgb(96, 139, 129));
+      cursor: pointer;
+    }
+
+    .num-buttons {
+      gap: 20px;
+      display: block;
+
+      .num-btn {
+        @include btn-template(40px, 40px, gray);
+      }
+      .num-btn:hover {
+        @include btn-template(40px, 40px, rgb(96, 139, 129));
+        cursor: pointer;
+      }
+      .num-btn:focus {
+        @include btn-template(40px, 40px, $hero-color);
+      }
+    }
+  }
+
+  footer {
+    background-color: rgb(187, 187, 187);
+
+    .main-footer-body {
+      margin-top: 20px;
+      gap: 100px;
+      display: flex;
+      justify-content: center;
+
+      .footer-tag {
+        margin-top: 20px;
+        color: $hero-color;
+        font-size: large;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+      .footer-txt {
+        color: gray;
+        margin-bottom: 40px;
+      }
+      .about-text {
+        width: 400px;
+      }
+      .footer-links {
+        color: gray;
+        display: flex;
+        background-color: none;
+        flex-direction: column;
+        margin-bottom: 5px;
+        a:hover {
+          color: green;
+          cursor: pointer;
+        }
+      }
+      .footer-icons {
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        .buttons {
+          display: flex;
+          flex-direction: rows;
+          gap: 20px;
+
+          .footer-icon-btns {
             display: flex;
-            gap: 30px;
-
-            .nav-btn {
-                display: block;
-
-            }
-        }
-    }
-
-    .search-section {
-        img {
-            width: 100%;
-            max-height: 300px;
-        }
-
-        div {
-            position: absolute;
-            top: 170px;
-            left: 500px;
-
-            input {
-                width: 300px;
-                height: 30px;
-            }
-
-            button {
-                height: 35px;
-                background-color: $hero-color;
-                color: white;
-                font-size: $hero-font-size;
-                width: 80px;
-                border-style: none;
-                border-radius: 10px;
-            }
-        }
-    }
-
-    .grid-section {
-        padding: $total-padding;
-
-
-        .heading-text {
-            color: $hero-color;
-            font-size: $hero-font-size;
-        }
-
-        .item1 {
-            grid-area: header;
-            height: 50px;
-            background-color: red;
-        }
-
-        .item2 {
-            background-color: blue;
-            height: 80px;
-            grid-area: UCL;
-        }
-
-        .item3 {
-            background-color: green;
-            grid-area: UCC;
-        }
-
-        .item4 {
-            background-color: yellow;
-            grid-area: UCR;
-        }
-
-        .item5 {
+            width: 30px;
+            height: 30px;
             background-color: gray;
-            height: 60px;
-            grid-area: MC;
+            justify-content: center;
+            align-items: center;
+          }
         }
-
-        .item6 {
-            background-color: pink;
-            height: 80px;
-            grid-area: LC;
+        .footer-icon-btns:hover {
+          cursor: pointer;
+          box-shadow: 5px 5px 10px gray;
         }
-
-        .item7 {
-            background-color: orange;
-            grid-area: nav;
+        .terms {
+          color: gray;
+          display: flex;
+          flex-direction: column;
+          text-align: end;
+          margin-top: 30px;
         }
-
-        .item8 {
-            background-color: bisque;
-            grid-area: SF;
-            height: 50px;
+        .terms > a:hover {
+          color: $hero-color;
+          cursor: pointer;
         }
-
-        .grid-container {
-            display: grid;
-            grid-template-areas:
-                'header header header header header header header'
-                'nav UCL UCC UCC UCC UCR UCR'
-                'nav MC MC MC MC MC MC'
-                'nav LC LC LC LC LC LC'
-                'SF SF SF SF SF SF SF';
-            grid-gap: 5px;
-        }
-
+      }
     }
-
-    .page-scroller {
-        display: flex;
-        justify-content: space-around;
-
-        .prev-btn,
-        .next-btn {
-            margin-top: 20px;
-            background-color: lightgreen;
-            border-style: none;
-            border-radius: 5px;
-            font-size: 20px;
-            width: 100px;
-            height: 40px;
-
-        }
-
-        .num-buttons {
-            gap: 20px;
-            display: block;
-
-            .num-btn {
-                margin-top: 20px;
-                background-color: lightgreen;
-                border-style: none;
-                border-radius: 5px;
-                font-size: 20px;
-                width: 30px;
-                height: 40px;
-            }
-        }
+    .copyright {
+      color: gray;
+      margin-left: 286px;
     }
-
-    footer {
-        background-color: rgb(187, 187, 187);
-        padding-left: 300px;
-        padding-right: 300px;
-        display: flex;
-        gap: 300px;
-
-        .footer-tag {
-            color: $hero-color;
-            font-size: large;
-            margin-bottom: 20px;
-        }
-
-        .about-text {
-            width: 400px;
-        }
-    }
+    padding-bottom: 10px;
+  }
 }
