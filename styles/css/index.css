@@ -1,0 +1,135 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+* nav {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+* nav .hero-logo {
+  color: green;
+  font-size: 14px;
+}
+* nav .nav-links {
+  display: flex;
+  gap: 30px;
+}
+* nav .nav-links .nav-btn {
+  display: block;
+}
+* .search-section img {
+  width: 100%;
+  max-height: 300px;
+}
+* .search-section div {
+  position: absolute;
+  top: 170px;
+  left: 500px;
+}
+* .search-section div input {
+  width: 300px;
+  height: 30px;
+}
+* .search-section div button {
+  height: 35px;
+  background-color: green;
+  color: white;
+  font-size: 20px;
+  width: 80px;
+  border-style: none;
+  border-radius: 10px;
+}
+* .grid-section {
+  padding: 20px;
+}
+* .grid-section .heading-text {
+  color: green;
+  font-size: 20px;
+}
+* .grid-section .item1 {
+  grid-area: header;
+  height: 50px;
+  background-color: red;
+}
+* .grid-section .item2 {
+  background-color: blue;
+  height: 80px;
+  grid-area: UCL;
+}
+* .grid-section .item3 {
+  background-color: green;
+  grid-area: UCC;
+}
+* .grid-section .item4 {
+  background-color: yellow;
+  grid-area: UCR;
+}
+* .grid-section .item5 {
+  background-color: gray;
+  height: 60px;
+  grid-area: MC;
+}
+* .grid-section .item6 {
+  background-color: pink;
+  height: 80px;
+  grid-area: LC;
+}
+* .grid-section .item7 {
+  background-color: orange;
+  grid-area: nav;
+}
+* .grid-section .item8 {
+  background-color: bisque;
+  grid-area: SF;
+  height: 50px;
+}
+* .grid-section .grid-container {
+  display: grid;
+  grid-template-areas: "header header header header header header header" "nav UCL UCC UCC UCC UCR UCR" "nav MC MC MC MC MC MC" "nav LC LC LC LC LC LC" "SF SF SF SF SF SF SF";
+  grid-gap: 5px;
+}
+* .page-scroller {
+  display: flex;
+  justify-content: space-around;
+}
+* .page-scroller .prev-btn,
+* .page-scroller .next-btn {
+  margin-top: 20px;
+  background-color: lightgreen;
+  border-style: none;
+  border-radius: 5px;
+  font-size: 20px;
+  width: 100px;
+  height: 40px;
+}
+* .page-scroller .num-buttons {
+  gap: 20px;
+  display: block;
+}
+* .page-scroller .num-buttons .num-btn {
+  margin-top: 20px;
+  background-color: lightgreen;
+  border-style: none;
+  border-radius: 5px;
+  font-size: 20px;
+  width: 30px;
+  height: 40px;
+}
+* footer {
+  background-color: rgb(187, 187, 187);
+  padding-left: 300px;
+  padding-right: 300px;
+  display: flex;
+  gap: 300px;
+}
+* footer .footer-tag {
+  color: green;
+  font-size: large;
+  margin-bottom: 20px;
+}
+* footer .about-text {
+  width: 400px;
+}
+
+/*# sourceMappingURL=index.css.map */
